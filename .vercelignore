@@ -1,0 +1,10 @@
+private
+docs
+.git
+dist
+node_modules
+artifacts
+evidence
+portable
+test-results
+.env*

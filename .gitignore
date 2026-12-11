@@ -1,0 +1,12 @@
+node_modules/
+dist/
+private/
+.playwright/
+evidence/
+artifacts/
+portable/
+test-results/
+*.log
+.env*
+.DS_Store
+*.tsbuildinfo

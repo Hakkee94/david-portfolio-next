@@ -1,0 +1,38 @@
+{
+  "name":"david-portfolio-next",
+  "description": "Bilingual, local-first engineering portfolio with static case studies",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24.12.0"},
+  "scripts":{
+    "build":"npm run check && node tools/build.ts",
+    "start":"node tools/serve.mjs",
+    "dev":"npm run build && npm start",
+    "check":"tsc --noEmit",
+    "lint":"eslint src tests tools --max-warnings=0",
+    "test":"node --test tests/*.test.ts",
+    "e2e":"playwright test",
+    "audit":"node tools/audit.ts",
+    "verify":"npm run lint && npm run test && npm run build && npm run audit && npm run e2e",
+    "screens":"node tools/screens.ts",
+    "score":"node tools/score.mjs",
+    "portable":"node tools/portable.ts"
+  },
+  "devDependencies":{
+    "@axe-core/playwright":"4.14.1",
+    "@eslint/js":"10.0.1",
+    "@fontsource-variable/onest":"5.3.2",
+    "@fontsource/ibm-plex-mono":"5.3.2",
+    "@playwright/test":"1.66.0",
+    "@types/node":"24.19.5",
+    "esbuild":"0.28.2",
+    "eslint":"10.17.0",
+    "lighthouse":"13.8.0",
+    "prettier":"3.10.2",
+    "sharp":"0.35.6",
+    "typescript":"6.0.3",
+    "typescript-eslint":"8.75.0",
+    "zod":"4.6.7"
+  }
+}
