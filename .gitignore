@@ -2,7 +2,7 @@ node_modules/
 dist/
 private/
 .playwright/
-evidence/
+/evidence/
 artifacts/
 portable/
 test-results/

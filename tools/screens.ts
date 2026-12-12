@@ -27,7 +27,14 @@ try {
         await page.screenshot({ path: dir + name + '.jpg', quality: 88, fullPage });
       }
       async function align(selector: string) {
-        await page.locator(selector).evaluate((node) => node.scrollIntoView({ block: 'start' }));
+        await page
+          .locator(selector)
+          .evaluate((node) =>
+            window.scrollTo({
+              top: window.scrollY + node.getBoundingClientRect().top - (node.id === 'path' ? 0 : 20),
+              behavior: 'instant',
+            }),
+          );
       }
       await visit('');
       if (label === '4k') {

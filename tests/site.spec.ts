@@ -219,3 +219,27 @@ test('Loopback server is read only and only serves expected public files', async
   expect((await request.post('/')).status()).toBe(405);
   expect((await request.get('/assets/style.css')).headers()['x-content-type-options']).toBe('nosniff');
 });
+
+test('Email remains selectable if clipboard permission is denied', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async () => {
+          throw Error('Denied');
+        },
+      },
+    });
+  });
+  await page.goto('/#contact');
+  await page.locator('[data-copy]').click();
+  await expect(page.locator('[data-copy]')).toHaveText('Скопируйте выделенный адрес');
+  expect(await page.evaluate(() => window.getSelection()?.toString().trim())).toBe(profile.mail);
+});
+test('With normal motion the first render waits for no animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('.intro h1')).toBeInViewport();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await page.locator('.cutaway').hover();
+  await expect(page.locator('.cutaway .paper')).not.toHaveCSS('transform', 'none');
+});
