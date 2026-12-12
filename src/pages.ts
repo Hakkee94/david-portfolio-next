@@ -44,7 +44,7 @@ export function metadata(p: Page, base: URL) {
   }).replaceAll('<', '\\u003c');
   const hash = createHash('sha256').update(structured).digest('base64');
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-${hash}'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-${hash}'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f5f0">
   <title>${h(title)}</title><meta name="description" content="${h(description)}">
   <meta name="robots" content="${base.protocol === 'https:' ? 'index,follow' : 'noindex,nofollow'}">

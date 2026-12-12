@@ -977,3 +977,12 @@ body:has(dialog[open]) {
   font-weight: 550;
   color: var(--ink);
 }
+
+/* These editorial sections bring their own top padding. */
+#path,
+#findings,
+#lab,
+#experience,
+#questions {
+  scroll-margin-top: -18px;
+}

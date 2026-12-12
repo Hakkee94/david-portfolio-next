@@ -243,3 +243,18 @@ test('With normal motion the first render waits for no animation', async ({ page
   await page.locator('.cutaway').hover();
   await expect(page.locator('.cutaway .paper')).not.toHaveCSS('transform', 'none');
 });
+
+test('First-party crawler files can be read under the site CSP', async ({ page }) => {
+  await page.goto('/');
+  const result = await page.evaluate(async () =>
+    Promise.all(
+      ['/robots.txt', '/sitemap.xml'].map(async (url) => {
+        const response = await fetch(url);
+        return [response.status, await response.text()] as const;
+      }),
+    ),
+  );
+  expect(result.map((r) => r[0])).toEqual([200, 200]);
+  expect(result[0]![1]).toContain('User-agent: *');
+  expect(result[1]![1].match(/<loc>/g) ?? []).toHaveLength(pages.length);
+});
