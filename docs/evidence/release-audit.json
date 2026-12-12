@@ -1,0 +1,17 @@
+{
+  "pages": 8,
+  "files": 39,
+  "bytes": 2116899,
+  "linksAndResources": 284,
+  "anchors": 106,
+  "external": [
+    "https://github.com/Hakkee94",
+    "https://hakkee94.github.io/telegram-chat/",
+    "https://github.com/Hakkee94/rag-chat",
+    "https://hakkee94.github.io/portfolio-new/demo.mp4",
+    "https://github.com/Hakkee94/rag-agent",
+    "https://github.com/Hakkee94/rag-mcp",
+    "https://github.com/Hakkee94/telegram-chat"
+  ],
+  "base": "https://portfolio.test/"
+}

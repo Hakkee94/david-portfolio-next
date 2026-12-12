@@ -1,0 +1,119 @@
+[
+  {
+    "path": "",
+    "form": "mobile",
+    "fetchTime": "2026-12-12T00:04:42.382Z",
+    "lighthouseVersion": "13.8.0",
+    "userAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 903.586,
+      "largest-contentful-paint": 903.586,
+      "speed-index": 903.586,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0
+    },
+    "flags": [
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "path": "",
+    "form": "desktop",
+    "fetchTime": "2026-12-12T00:04:48.187Z",
+    "lighthouseVersion": "13.8.0",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 249.45209999999997,
+      "largest-contentful-paint": 249.45209999999997,
+      "speed-index": 249.45209999999997,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.00006140961140195602
+    },
+    "flags": [
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "path": "cases/rag-chat/",
+    "form": "mobile",
+    "fetchTime": "2026-12-12T00:04:54.241Z",
+    "lighthouseVersion": "13.8.0",
+    "userAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 902.7964999999999,
+      "largest-contentful-paint": 902.7964999999999,
+      "speed-index": 902.7964999999999,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0
+    },
+    "flags": [
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "path": "en/",
+    "form": "mobile",
+    "fetchTime": "2026-12-12T00:04:59.570Z",
+    "lighthouseVersion": "13.8.0",
+    "userAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "scores": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 902.6072999999999,
+      "largest-contentful-paint": 902.6072999999999,
+      "speed-index": 902.6072999999999,
+      "total-blocking-time": 223.9999999999999,
+      "cumulative-layout-shift": 0
+    },
+    "flags": [
+      "total-blocking-time",
+      "max-potential-fid",
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]
