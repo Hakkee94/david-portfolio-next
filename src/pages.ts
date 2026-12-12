@@ -4,7 +4,7 @@ import { profile, supplements } from './profile.ts';
 import { arrow, mark, stackArt } from './art.ts';
 import { practice, trace } from './demos.ts';
 import { type Page, route, relative, html as h } from './paths.ts';
-import type { Project, Local, Lang } from './model.ts';
+import { publicLink, type Project, type Local, type Lang } from './model.ts';
 
 export const index = (i: number) => String(i + 1).padStart(2, '0');
 export function assets(a: string) {
@@ -99,12 +99,24 @@ export function render(
  <p>${s(c.summary)}</p>
  <p class="evidence">${c.scenario === 'citation' ? t('В разборе можно сравнить верный ответ, ошибку и случай, когда данных не хватает.', 'Try a correct answer, a misleading citation and a question the documents cannot answer.') : s(c.proof)}</p>
  <div class="actions"><a href="${go}" class="link" aria-label="${t('Разбор проекта', 'Case study')}: ${h(c.title)}">${t('Разбор проекта', 'Case study')} ${arrow()}</a>
- ${c.scenario === 'status' && c.links[0] ? ext(c.links[0].url, t('Демо', 'Demo')) : '<a class="link minor" href="' + go + '#demo">' + t('Попробовать', 'Try it') + arrow('down') + '</a>'}</div>
+ ${c.links[0]?.url === 'https://hakkee94.github.io/' + c.id + '/' ? ext(c.links[0].url, t('Демо', 'Demo')) : '<a class="link minor" href="' + go + '#demo">' + t('Попробовать', 'Try it') + arrow('down') + '</a>'}</div>
  </div>
  <figure><a class="plate" href="${go}#product" aria-label="${t('Интерфейс', 'Interface')}: ${h(c.title)}">
  ${picture(c)}${c.scenario === 'status' ? picture(c, true) : ''}
  </a><figcaption>${s(c.caption)}</figcaption></figure>
  </article>`;
+  }
+  function moreProjects() {
+    const demos = [
+      ['time-portal', 'TIME PORTAL', t('24 города в шести эпохах', '24 cities across six eras')],
+      ['case-zero', 'CASE ZERO', t('Детектив в 12 эпизодах', 'A mystery in 12 episodes')],
+      ['life-os', 'LIFE OS', t('Планировщик на вымышленных данных', 'A planner with fictional data')],
+    ] as const;
+    return `<aside class="more" aria-labelledby="more-h"><h3 id="more-h" class="label">${t('Другие проекты', 'Other projects')}</h3>
+    <ul>${demos.map(([slug, name, caption]) => {
+      const href = publicLink.parse('https://hakkee94.github.io/' + slug + '/');
+      return `<li><a href="${h(href)}" rel="noreferrer"><strong>${h(name)} ${arrow('external')}</strong><span>${h(caption)}</span></a></li>`;
+    }).join('')}</ul></aside>`;
   }
   function intro() {
     return `<main id="main" class="wrap">
@@ -118,7 +130,7 @@ export function render(
  <a class="cutaway" href="${url('rag-chat')}#demo">${stackArt()}<span class="art-caption"><span class="label">RAG Chat</span> <span>${t('Сверить ответ с источником', 'Verify against the source')} ${arrow()}</span></span></a>
  </section>
  <section id="work" aria-labelledby="work-h"><div class="section-title"><h2 id="work-h">${t('Избранные проекты', 'Selected work')}</h2><span class="label">${t('Личные проекты и тестовое задание', 'Personal projects and take-home work')}</span></div>
- ${projects.map(panel).join('')}</section>
+ ${projects.map(panel).join('')}${moreProjects()}</section>
  <section id="experience" class="bio">
  <div><p class="label">${t('Коммерческий опыт', 'Commercial work')}</p><h2>${t('Страницы Yango', 'Yango web pages')}</h2></div>
  <div class="resume"><p class="big">${s(profile.background)}</p>
@@ -142,8 +154,8 @@ export function render(
     const runs =
       c.scenario === 'citation'
         ? t(
-            '54 теста в публичной версии, 70 в локальной ветке. Исправления и сравнительный прогон выполнил AI-агент.',
-            '54 tests in the public baseline and 70 in the local branch. A coding agent ran the comparison and implemented the fixes.',
+            '54 теста в исходной версии, 70 в ветке audit/portfolio. Исправления и сравнительный прогон выполнил AI-агент.',
+            '54 tests in the baseline and 70 in the audit/portfolio branch. A coding agent ran the comparison and implemented the fixes.',
           )
         : '';
     const extra =
@@ -186,7 +198,7 @@ export function render(
  <div class="breadcrumb"><a class="link" href="${home}#${h(c.id)}">${arrow('left')}${t('Все проекты', 'All projects')}</a><span class="label">${index(i)} / ${String(projects.length).padStart(2, '0')}</span></div>
  <section class="case-head"><div><p class="label">${s(c.topic)}</p><h1>${h(c.title)}<span class="period">.</span></h1><p class="headline">${s(c.headline)}</p></div><div>
  <p class="lead">${s(c.summary)}</p><p class="case-status">${s(c.status)}</p><p class="code">${h(c.stack)}</p>
- ${c.scenario === 'citation' ? '<p class="byline">' + t('Я сверил время закрытия кухни с документом. Локальные исправления и тесты выполнил AI-агент.', 'I checked the kitchen closing time against the source. A coding agent made the local fixes and ran the tests.') + '</p>' : ''}
+ ${c.scenario === 'citation' ? '<p class="byline">' + t('Я сверил время закрытия кухни с документом. Исправления и тесты выполнил AI-агент.', 'I checked the kitchen closing time against the source. A coding agent made the fixes and ran the tests.') + '</p>' : ''}
  ${c.scenario === 'review' ? '<p class="byline">' + t('По моему заданию AI-агент собрал процессы и проверил их на тестовых данных.', 'A coding agent built these workflows to my brief and checked them with sample data.') + '</p>' : ''}
  ${c.links.length ? '<div class="actions">' + c.links.map((a) => ext(a.url, a.label[lang])).join('') + '</div>' : ''}</div></section>
  <nav class="sections" aria-label="${t('В этом проекте', 'In this case')}"><a href="#demo">${t('Попробовать', 'Try it')}${arrow('down')}</a><a href="#product">${t('Интерфейс', 'Screens')}</a><a href="#path">${t('Архитектура', 'Architecture')}</a><a href="#findings">${t('Проверки', 'Tests')}</a>${c.scenario === 'citation' ? '<a href="#lab">Agent / MCP</a>' : ''}</nav>

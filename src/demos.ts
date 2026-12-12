@@ -80,9 +80,7 @@ export function trace(p: Project, lang: Lang) {
   const t = (a: string, b: string) => (lang === 'ru' ? a : b);
   return `<section id="path" class="trace" aria-labelledby="trace-h"><p class="label">${t('Архитектура', 'Architecture')} / ${
     p.scenario === 'citation'
-      ? html(p.revision)
-          .replace(' → ', ' → ' + t('локально', 'local') + ' ')
-          .replace(/^/, 'GitHub ')
+      ? 'GitHub ' + html(p.revision)
       : (p.scenario === 'review' ? t('локально', 'local') : 'GitHub') + ' ' + html(p.revision)
   }</p><h2 id="trace-h">${t('Путь данных', 'Data flow')}</h2>
  <p>${t('Выберите шаг, чтобы увидеть его задачу и место в коде.', 'Select a step to see its job and where to find it in the code.')}</p>

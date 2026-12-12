@@ -356,6 +356,35 @@ h1 {
   padding-block: clamp(50px, 5vw, 128px);
   border-bottom: 1px solid var(--line);
 }
+.more {
+  padding: clamp(32px, 4vw, 72px) 0;
+  border-bottom: 1px solid var(--ink);
+}
+.more ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
+  gap: 1.4em var(--space);
+  margin-top: 1.3em;
+  list-style: none;
+}
+.more a {
+  display: block;
+}
+.more strong {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  font-size: 1.15em;
+  font-weight: 560;
+}
+.more span {
+  display: block;
+  margin-top: 0.25em;
+  color: var(--muted);
+}
+.more a:is(:hover, :focus-visible) strong {
+  color: var(--deep);
+}
 .feature.review {
   grid-template-columns: 1fr 34%;
 }

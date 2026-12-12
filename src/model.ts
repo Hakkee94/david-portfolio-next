@@ -16,7 +16,7 @@ export const publicLink = z
       !u.search &&
       (u.hostname === 'github.com'
         ? /^\/Hakkee94(?:\/|$)/.test(u.pathname)
-        : /^\/(telegram-chat\/|portfolio-new\/demo\.mp4)$/.test(u.pathname))
+        : /^\/((telegram-chat|rag-chat|n8n-ultimate|time-portal|life-os|case-zero)\/|portfolio-new\/demo\.mp4)$/.test(u.pathname))
     );
   }, 'Review external origin before publication');
 const slug = text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);

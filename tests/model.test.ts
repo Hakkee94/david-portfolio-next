@@ -76,3 +76,14 @@ test('Canonical and social URLs use approved origin and subdirectory', () => {
     assert(m.includes('content="' + base.href + 'social/' + p.lang + '-'));
   }
 });
+
+test('Allow only reviewed sibling demos on the shared GitHub Pages origin', () => {
+  const base = rootUrl('https://hakkee94.github.io/david-portfolio-next/');
+  for (const project of projects) {
+    const demo = new URL('/' + project.id + '/', base).href;
+    assert.equal(project.links[0]?.url, demo);
+    assert(publicLink.safeParse(demo).success);
+  }
+  for (const path of ['/unknown/', '/rag-chat/other', '/life-os/?unexpected=true', '/case-zero.map'])
+    assert(!publicLink.safeParse(new URL(path, base).href).success);
+});

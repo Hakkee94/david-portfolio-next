@@ -67,12 +67,15 @@ for (const p of pages) {
       continue;
     }
     const u = new URL(link, main);
-    if (u.origin !== base.origin) {
-      assert(kind === 'href' && publicLink.safeParse(u.href).success, 'Unexpected origin: ' + u.href);
+    // Sibling GitHub Pages projects share our origin, not our deployment directory.
+    if (u.origin !== base.origin || !u.pathname.startsWith(base.pathname)) {
+      assert(
+        kind === 'href' && link === u.href && publicLink.safeParse(u.href).success,
+        'Unexpected destination: ' + u.href,
+      );
       external.add(u.href);
       continue;
     }
-    assert(u.pathname.startsWith(base.pathname));
     const target =
       u.pathname.slice(base.pathname.length) + (u.pathname.endsWith('/') ? 'index.html' : '');
     assert(assets.has(target), 'Missing target: ' + link + ' from ' + file);

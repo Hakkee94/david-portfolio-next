@@ -1,5 +1,11 @@
 # Давид Агасян · AI-интеграции
 
+[**Открыть портфолио**](https://hakkee94.github.io/david-portfolio-next/) · [English](https://hakkee94.github.io/david-portfolio-next/en/)
+
+**Демо на готовых данных:** [RAG Chat](https://hakkee94.github.io/rag-chat/) · [n8n Ultimate](https://hakkee94.github.io/n8n-ultimate/) · [Telegram Chat](https://hakkee94.github.io/telegram-chat/)
+
+**Другие проекты:** [TIME PORTAL](https://hakkee94.github.io/time-portal/) · [CASE ZERO](https://hakkee94.github.io/case-zero/) · [LIFE OS](https://hakkee94.github.io/life-os/)
+
 Двуязычное портфолио, в котором можно проверить ответ, оспорить решение и переставить события местами. Открывается без регистрации, токенов, облачных шрифтов и клиентского запроса к GitHub. Главная и три технических кейса доступны на русском и английском. Это независимый проект: он не подключён к старому сайту и не включает материалы для подготовки к интервью.
 
 ![Главная: позиционирование и проверяемый ответ](docs/screens/desktop.png)

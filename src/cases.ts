@@ -11,24 +11,24 @@ export const projects = caseSchema.parse([
       'A chat searches uploaded documents. Select a citation in the answer to open the matching passage and check the wording.',
     ),
     proof: t(
-      'В локальной ветке исправлена нумерация: [1] теперь открывает первый фрагмент, а не второй.',
-      'The local branch fixes a citation offset: [1] now opens the first passage instead of the second.',
+      'В ветке audit/portfolio исправлена нумерация: [1] теперь открывает первый фрагмент, а не второй.',
+      'The audit/portfolio branch fixes a citation offset: [1] now opens the first passage instead of the second.',
     ),
     outcome: t(
       'На Linux с CPU заново проиндексировали семь демонстрационных документов. Из 15 вопросов на два в них не было ответа. Для остальных 13 сравнили выдачу MiniLM и ответы Qwen2.5 1.5B Instruct. Без требования к метке верных законченных ответов было 10.',
       'Seven sample documents were reindexed on a Linux CPU. Two of 15 questions had no answer in the corpus. The 13 answerable ones were used to compare MiniLM retrieval with Qwen2.5 1.5B Instruct answers. Ten were correct and complete without requiring a citation.',
     ),
     challenge: t(
-      'Индекс массива начинается с нуля, метки в тексте с единицы. В публичной версии клик сдвигал выбор на один фрагмент. В локальной ветке поиск и генерация по-прежнему раздельны, но контекст и список источников теперь собираются вместе. При обрыве потока пользователь видит, что ответ не завершён.',
-      'The array is zero-based, but citations start at one. The public version selected the next passage. In the local branch, retrieval and generation remain separate, but the context and citation list are assembled together. An interrupted stream is visibly incomplete.',
+      'Индекс массива начинается с нуля, метки в тексте с единицы. В исходной версии клик сдвигал выбор на один фрагмент. В ветке audit/portfolio поиск и генерация по-прежнему раздельны, но контекст и список источников теперь собираются вместе. При обрыве потока пользователь видит, что ответ не завершён.',
+      'The array is zero-based, but citations start at one. The baseline selected the next passage. In the audit/portfolio branch, retrieval and generation remain separate, but the context and citation list are assembled together. An interrupted stream is visibly incomplete.',
     ),
     limits: t(
       'Этот тест не измеряет общее качество системы. Для вопроса о кухне в этом прогоне модель верно назвала время без метки. База общая для процесса, истории диалога в запросе нет. Доверять сервису документы разных пользователей без изоляции нельзя.',
       'This small test does not measure overall system quality. In that run, the model got the kitchen time right without citing a source. The process shares one index and sends no chat history. Multi-user documents would need isolation.',
     ),
     caption: t(
-      'Локальная ветка. В интерфейсе воспроизведён сохранённый ответ модели про 120 символов. Ссылка [1] раскрыта.',
-      'Local branch, Russian UI. Replay of a saved model response about a 120-character overlap, with citation [1] expanded.',
+      'Ветка audit/portfolio. В интерфейсе воспроизведён сохранённый ответ модели про 120 символов. Ссылка [1] раскрыта.',
+      'Audit branch, Russian UI. Replay of a saved model response about a 120-character overlap, with citation [1] expanded.',
     ),
     alt: t(
       'RAG Chat: вопрос о перекрытии фрагментов, ответ и открытая выдержка из шпаргалки.',
@@ -37,8 +37,8 @@ export const projects = caseSchema.parse([
     stack: 'Next.js · React · TypeScript · SSE',
     revision: '221c768 → 494dd8a',
     status: t(
-      'Личный проект · публичный код и локальная ветка',
-      'Personal project · public baseline and local branch',
+      'Личный проект · демо на готовых данных, без вызова модели',
+      'Personal project · fixed examples, no live model',
     ),
     demoTitle: t('Что подтверждает ссылка?', 'What does the citation support?'),
     scenario: 'citation',
@@ -70,8 +70,8 @@ export const projects = caseSchema.parse([
       stage(
         t('Контекст', 'Context'),
         t(
-          'В локальной ветке сервер вместе нумерует фрагменты для модели и ссылки для интерфейса. Бюджет контекста: 6 000 символов.',
-          'On the local branch, the server numbers context and UI sources together within a 6,000-character budget.',
+          'В ветке audit/portfolio сервер вместе нумерует фрагменты для модели и ссылки для интерфейса. Бюджет контекста: 6 000 символов.',
+          'On the audit/portfolio branch, the server numbers context and UI sources together within a 6,000-character budget.',
         ),
         'lib/rag/retrieval.ts',
       ),
@@ -93,12 +93,13 @@ export const projects = caseSchema.parse([
       ),
     ],
     links: [
+      { label: t('Открыть демо', 'Open demo'), url: 'https://hakkee94.github.io/rag-chat/' },
       {
-        label: t('GitHub · исходная версия', 'GitHub · baseline'),
-        url: 'https://github.com/Hakkee94/rag-chat',
+        label: t('Код с исправлениями', 'Audit branch'),
+        url: 'https://github.com/Hakkee94/rag-chat/tree/audit/portfolio',
       },
       {
-        label: t('Запись демо', 'Recorded demo'),
+        label: t('Видео', 'Video'),
         url: 'https://hakkee94.github.io/portfolio-new/demo.mp4',
       },
     ],
@@ -138,7 +139,10 @@ export const projects = caseSchema.parse([
     ),
     stack: 'n8n · Node.js · SQLite · Next.js',
     revision: '5f74766',
-    status: t('Локальный прототип · без внешней отправки', 'Local prototype · no external delivery'),
+    status: t(
+      'Демо на готовых данных · без запуска n8n и отправки писем',
+      'Fixed examples · no live n8n instance or email delivery',
+    ),
     demoTitle: t('Что будет при двойном нажатии?', 'What happens if you approve twice?'),
     scenario: 'review',
     stages: [
@@ -183,7 +187,10 @@ export const projects = caseSchema.parse([
         'server/store.mjs',
       ),
     ],
-    links: [],
+    links: [
+      { label: t('Открыть демо', 'Open demo'), url: 'https://hakkee94.github.io/n8n-ultimate/' },
+      { label: t('Код на GitHub', 'Code on GitHub'), url: 'https://github.com/Hakkee94/n8n-ultimate' },
+    ],
   },
   {
     id: 'telegram-chat',
