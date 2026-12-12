@@ -1,0 +1,11 @@
+[data-switch] .choices,
+[data-demo],
+.trace ol {
+  display: none;
+}
+.practice:has([data-demo]) {
+  display: block;
+}
+.practice noscript p {
+  margin-top: 1em;
+}
