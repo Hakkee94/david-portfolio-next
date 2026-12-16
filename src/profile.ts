@@ -4,8 +4,8 @@ export const profile = profileSchema.parse({
   city: t('Москва', 'Moscow'),
   role: t('Разработчик AI-интеграций', 'AI Integration Developer'),
   lead: t(
-    'Связываю языковые модели с документами и API. Делаю интерфейсы, в которых можно проверить ответ и решить, что делать дальше.',
-    'I connect language models to documents and APIs. I build interfaces where people can check an answer and decide what happens next.',
+    'Делаю интерфейсы на React и TypeScript. В личных AI-проектах связываю модели с документами и API, чтобы ответы можно было проверить.',
+    'I build interfaces with React and TypeScript. In my own AI projects, I connect models to documents and APIs so people can verify the answers.',
   ),
   commercial: t(
     'Фронтенд для Яндекса · Yango в 11 странах',

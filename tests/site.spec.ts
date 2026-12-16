@@ -109,6 +109,24 @@ for (const lang of ['ru', 'en'] as const) {
     await page.locator('.breadcrumb a').click();
     await expect(page.locator('#rag-chat')).toBeInViewport();
   });
+  test('Public project destinations ' + lang, async ({ page }) => {
+    await page.goto(start);
+    await expect(page.locator('a[href*="case-zero"]')).toHaveCount(0);
+    expect(
+      await page.locator('.more a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    ).toEqual([
+      'https://github.com/Hakkee94/ai-flashcards',
+      'https://hakkee94.github.io/time-portal/',
+      'https://hakkee94.github.io/life-os/',
+    ]);
+    await page.locator('#rag-chat a[href$="#lab"]').click();
+    await expect(page.locator('#lab')).toBeInViewport();
+    await expect(page.locator('#lab details')).toHaveCount(2);
+    await expect(page.locator('a[href$="/tests/citations.test.mjs"]')).toHaveCount(1);
+    await page.goto(start + 'cases/n8n-ultimate/');
+    await expect(page.locator('.trace .label')).toContainText('GitHub 48a93fc');
+    await expect(page.locator('a[href$="/n8n-ultimate/blob/main/TESTING.md"]')).toHaveCount(1);
+  });
   test('Evidence replay ' + lang, async ({ page }) => {
     await page.goto(start);
     await page.locator('.cutaway').click();

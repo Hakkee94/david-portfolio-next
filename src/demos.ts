@@ -78,11 +78,7 @@ export function practice(p: Project, lang: Lang) {
 }
 export function trace(p: Project, lang: Lang) {
   const t = (a: string, b: string) => (lang === 'ru' ? a : b);
-  return `<section id="path" class="trace" aria-labelledby="trace-h"><p class="label">${t('Архитектура', 'Architecture')} / ${
-    p.scenario === 'citation'
-      ? 'GitHub ' + html(p.revision)
-      : (p.scenario === 'review' ? t('локально', 'local') : 'GitHub') + ' ' + html(p.revision)
-  }</p><h2 id="trace-h">${t('Путь данных', 'Data flow')}</h2>
+  return `<section id="path" class="trace" aria-labelledby="trace-h"><p class="label">${t('Архитектура', 'Architecture')} / GitHub ${html(p.revision)}</p><h2 id="trace-h">${t('Путь данных', 'Data flow')}</h2>
  <p>${t('Выберите шаг, чтобы увидеть его задачу и место в коде.', 'Select a step to see its job and where to find it in the code.')}</p>
  <div data-switch><ol aria-label="${t('Этапы обработки', 'Processing stages')}">${p.stages.map((s, i) => `<li><button data-choice aria-controls="stage-${i}" aria-pressed="${!i}"><span class="index">0${i + 1}</span> <span>${html(s.name[lang])}</span></button></li>`).join('')}</ol>
  <div aria-live="polite" aria-atomic="true">${p.stages.map((s, i) => `<article class="panel" data-panel id="stage-${i}"><div><h3>${html(s.name[lang])}</h3><code>${html(s.source)}</code></div><p>${html(s.detail[lang])}</p></article>`).join('')}</div>

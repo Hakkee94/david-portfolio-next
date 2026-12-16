@@ -84,6 +84,12 @@ test('Allow only reviewed sibling demos on the shared GitHub Pages origin', () =
     assert.equal(project.links[0]?.url, demo);
     assert(publicLink.safeParse(demo).success);
   }
-  for (const path of ['/unknown/', '/rag-chat/other', '/life-os/?unexpected=true', '/case-zero.map'])
+  for (const path of [
+    '/unknown/',
+    '/rag-chat/other',
+    '/life-os/?unexpected=true',
+    '/case-zero/',
+    '/ai-flashcards/',
+  ])
     assert(!publicLink.safeParse(new URL(path, base).href).success);
 });

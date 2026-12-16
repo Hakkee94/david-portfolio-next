@@ -37,7 +37,7 @@ export const projects = caseSchema.parse([
     stack: 'Next.js · React · TypeScript · SSE',
     revision: '221c768 → 494dd8a',
     status: t(
-      'Личный проект · демо на готовых данных, без вызова модели',
+      'Личный проект · в демо готовые ответы, без вызова модели',
       'Personal project · fixed examples, no live model',
     ),
     demoTitle: t('Что подтверждает ссылка?', 'What does the citation support?'),
@@ -95,8 +95,12 @@ export const projects = caseSchema.parse([
     links: [
       { label: t('Открыть демо', 'Open demo'), url: 'https://hakkee94.github.io/rag-chat/' },
       {
-        label: t('Код с исправлениями', 'Audit branch'),
+        label: t('Код ветки audit/portfolio', 'Audit branch'),
         url: 'https://github.com/Hakkee94/rag-chat/tree/audit/portfolio',
+      },
+      {
+        label: t('Тесты цитат', 'Citation tests'),
+        url: 'https://github.com/Hakkee94/rag-chat/blob/audit/portfolio/tests/citations.test.mjs',
       },
       {
         label: t('Видео', 'Video'),
@@ -110,8 +114,8 @@ export const projects = caseSchema.parse([
     topic: t('Автоматизация', 'Automation'),
     headline: t('Кто разрешает действие?', 'Who approves the action?'),
     summary: t(
-      'Шесть процессов n8n в одном кабинете. Например, система готовит черновик письма, а оператор решает, одобрить его или отклонить.',
-      'Six n8n workflows share one console. For email, the system prepares a draft and an operator decides whether to approve or reject it.',
+      'Система готовит ответ клиенту. Оператор решает, попадёт ли черновик в очередь. Это один из шести сценариев n8n.',
+      'The system drafts a reply to a customer. A reviewer decides whether it enters the queue. This is one of six n8n workflows.',
     ),
     proof: t(
       'Одобрение создаёт одну локальную запись. Повторный клик не создаёт вторую и не отправляет письмо.',
@@ -138,7 +142,7 @@ export const projects = caseSchema.parse([
       'The n8n Ultimate console showing sample workflows.',
     ),
     stack: 'n8n · Node.js · SQLite · Next.js',
-    revision: '5f74766',
+    revision: '48a93fc',
     status: t(
       'Демо на готовых данных · без запуска n8n и отправки писем',
       'Fixed examples · no live n8n instance or email delivery',
@@ -190,6 +194,10 @@ export const projects = caseSchema.parse([
     links: [
       { label: t('Открыть демо', 'Open demo'), url: 'https://hakkee94.github.io/n8n-ultimate/' },
       { label: t('Код на GitHub', 'Code on GitHub'), url: 'https://github.com/Hakkee94/n8n-ultimate' },
+      {
+        label: t('Как проверяли', 'Test report'),
+        url: 'https://github.com/Hakkee94/n8n-ultimate/blob/main/TESTING.md',
+      },
     ],
   },
   {
@@ -227,7 +235,10 @@ export const projects = caseSchema.parse([
     ),
     stack: 'React · TypeScript · Next.js · GREEN-API',
     revision: 'fba3a87',
-    status: t('Тестовое задание · открытое демо', 'Take-home assignment · public demo'),
+    status: t(
+      'Тестовое задание · в демо вымышленная переписка и готовая сводка',
+      'Take-home assignment · fictional chat and preset summary in demo mode',
+    ),
     demoTitle: t('Может ли статус откатиться?', 'Can a delivery status go backwards?'),
     scenario: 'status',
     stages: [

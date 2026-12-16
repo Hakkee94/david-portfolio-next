@@ -99,7 +99,8 @@ export function render(
  <p>${s(c.summary)}</p>
  <p class="evidence">${c.scenario === 'citation' ? t('В разборе можно сравнить верный ответ, ошибку и случай, когда данных не хватает.', 'Try a correct answer, a misleading citation and a question the documents cannot answer.') : s(c.proof)}</p>
  <div class="actions"><a href="${go}" class="link" aria-label="${t('Разбор проекта', 'Case study')}: ${h(c.title)}">${t('Разбор проекта', 'Case study')} ${arrow()}</a>
- ${c.links[0]?.url === 'https://hakkee94.github.io/' + c.id + '/' ? ext(c.links[0].url, t('Демо', 'Demo')) : '<a class="link minor" href="' + go + '#demo">' + t('Попробовать', 'Try it') + arrow('down') + '</a>'}</div>
+ ${c.links[0]?.url === 'https://hakkee94.github.io/' + c.id + '/' ? ext(c.links[0].url, t('Демо', 'Demo')) : '<a class="link minor" href="' + go + '#demo">' + t('Попробовать', 'Try it') + arrow('down') + '</a>'}
+ ${c.scenario === 'citation' ? '<a class="link minor" href="' + go + '#lab">Agent + MCP ' + arrow() + '</a>' : ''}</div>
  </div>
  <figure><a class="plate" href="${go}#product" aria-label="${t('Интерфейс', 'Interface')}: ${h(c.title)}">
  ${picture(c)}${c.scenario === 'status' ? picture(c, true) : ''}
@@ -107,16 +108,30 @@ export function render(
  </article>`;
   }
   function moreProjects() {
-    const demos = [
-      ['time-portal', 'TIME PORTAL', t('24 города в шести эпохах', '24 cities across six eras')],
-      ['case-zero', 'CASE ZERO', t('Детектив в 12 эпизодах', 'A mystery in 12 episodes')],
-      ['life-os', 'LIFE OS', t('Планировщик на вымышленных данных', 'A planner with fictional data')],
+    const otherWork = [
+      [
+        'https://github.com/Hakkee94/ai-flashcards',
+        'AI Flashcards',
+        t('Из конспекта в карточки · код на GitHub', 'Notes to flashcards · code on GitHub'),
+      ],
+      [
+        'https://hakkee94.github.io/time-portal/',
+        'TIME PORTAL',
+        t('24 города, по шесть дат в каждом', '24 cities, six dates per city'),
+      ],
+      [
+        'https://hakkee94.github.io/life-os/',
+        'LIFE OS',
+        t('Планировщик · данные сбрасываются при обновлении', 'Demo planner · resets on reload'),
+      ],
     ] as const;
     return `<aside class="more" aria-labelledby="more-h"><h3 id="more-h" class="label">${t('Другие проекты', 'Other projects')}</h3>
-    <ul>${demos.map(([slug, name, caption]) => {
-      const href = publicLink.parse('https://hakkee94.github.io/' + slug + '/');
-      return `<li><a href="${h(href)}" rel="noreferrer"><strong>${h(name)} ${arrow('external')}</strong><span>${h(caption)}</span></a></li>`;
-    }).join('')}</ul></aside>`;
+    <ul>${otherWork
+      .map(([target, name, caption]) => {
+        const href = publicLink.parse(target);
+        return `<li><a href="${h(href)}" rel="noreferrer"><strong>${h(name)} ${arrow('external')}</strong><span>${h(caption)}</span></a></li>`;
+      })
+      .join('')}</ul></aside>`;
   }
   function intro() {
     return `<main id="main" class="wrap">
